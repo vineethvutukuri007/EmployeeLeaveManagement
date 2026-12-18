@@ -1,0 +1,159 @@
+Salesforce Employee Leave Management System
+Project level: Intermediate
+Suitable for: Salesforce Developer with 5 years of experience
+Technologies: Apex, LWC, Flow, Approval Process, Batch Apex, Scheduled Apex, Reports and Dashboards
+1. Project overview
+Build a Salesforce application where employees can apply for leave, managers can approve or reject requests, and HR can monitor leave balances and attendance.
+Users
+User	Responsibilities
+Employee	Apply for leave, view balance and track requests
+Manager	Review, approve or reject requests
+HR	Manage leave policies, balances and reports
+Administrator	Maintain application configuration
+2. Create custom objects
+Object	Important fields
+Employee__c	Employee ID, Name, Department, Manager, Joining Date
+Leave_Request__c	Employee, Leave Type, Start Date, End Date, Days, Status, Reason
+Leave_Balance__c	Employee, Leave Type, Year, Allocated Days, Used Days, Available Days
+Leave_Policy__c	Leave Type, Annual Allowance, Maximum Days, Carry Forward Limit
+Holiday__c	Holiday Name, Date, Location
+Relationships
+Employee
+   ├── Leave Requests
+   └── Leave Balances
+
+Leave Policy
+   └── Leave Type rules
+
+Holiday
+   └── Used in leave day calculation
+Use a lookup from Leave Request and Leave Balance to Employee. A manager can be represented by a self lookup on Employee.
+3. Business workflow
+Employee opens Leave Portal
+          ↓
+Selects leave type and dates
+          ↓
+System calculates working days
+          ↓
+Checks balance and overlapping requests
+          ↓
+Employee submits request
+          ↓
+Manager receives approval request
+          ↓
+     Approve / Reject
+          ↓
+Update request status
+          ↓
+Update balance if approved
+          ↓
+Notify employee
+4. Main features to develop
+Feature 1 — Employee LWC dashboard
+Create a component named employeeLeaveDashboard.
+
+Display:
+- Employee name
+- Available casual leave
+- Available sick leave
+- Available earned leave
+- Pending requests
+- Approved requests
+- Apply Leave button
+- Leave history table
+Feature 2 — Apply Leave LWC
+Create leaveApplicationForm.
+
+Fields:
+- Leave Type
+- Start Date
+- End Date
+- Reason
+- Submit button
+Validation rules:
+- End date must be on or after start date.
+- Employee must have sufficient balance.
+- Dates must not overlap with another active request.
+- Exclude weekends and holidays according to the employee’s work calendar.
+- Apply leave policy limits.
+Feature 3 — Manager approval
+Use Salesforce Approval Process or a Flow based approval solution, depending on your design.
+
+Example:
+- Requests up to 3 days go to the manager.
+- Requests above 3 days require manager and HR approval.
+- Approved requests reduce the leave balance.
+- Rejected requests leave the balance unchanged.
+Feature 4 — Apex trigger
+Create a trigger on Leave_Request__c for logic that needs to run consistently when records change.
+
+Practice:
+- Trigger handler pattern
+- Bulk processing
+- Date overlap validation
+- Balance updates when approval status changes
+- Avoiding repeated balance deductions
+Example scenario:
+
+An employee has 10 days available and requests 3 working days.
+Status	Available balance
+Submitted	10
+Approved	7
+Rejected	10
+If an approved request is cancelled, restore the applicable days. Decide how pending requests reserve balance so multiple approvals cannot exceed the allowance.
+Feature 5 — Scheduled Apex
+Use Scheduled Apex for periodic processing, such as
+- Monthly earned leave allocation
+- Yearly balance rollover
+- Expired balance processing
+- Pending request reminders
+For large volumes, the scheduled job can start Batch Apex.
+Feature 6 — Flow
+Use record triggered Flow for suitable automation such as
+- Sending approval or rejection notifications
+- Creating follow-up tasks
+- Updating related records where appropriate
+Keep balance calculations in one place to avoid duplicate updates.
+Feature 7 — Reports and dashboards
+Create reports for
+- Department wise leave usage
+- Pending approvals
+- Monthly leave requests
+- Employees with low balances
+- Approved leave days by leave type
+5. Suggested Apex classes
+Class	Purpose
+LeaveController	Serves the LWC
+LeaveService	Handles leave business rules
+LeaveDayCalculator	Calculates working days
+LeaveBalanceService	Updates balances
+LeaveTriggerHandler	Coordinates trigger logic
+LeaveAccrualBatch	Processes periodic allocations
+LeaveAccrualScheduler	Starts scheduled processing
+6. Example user stories
+Story	Acceptance criteria
+Employee applies for leave	Valid request is saved with Pending status
+Employee views balance	Dashboard shows available days by leave type
+Manager approves leave	Request becomes Approved and balance is updated once
+Manager rejects leave	Request becomes Rejected and balance stays unchanged
+Employee cancels approved leave	Balance is restored according to policy
+HR runs monthly accrual	Eligible employees receive the configured allocation
+7. Development plan
+Week	Work
+1	Create objects, relationships, policies and sample data
+2	Develop Apex services and trigger logic
+3	Build employee and manager LWC screens
+4	Configure approvals, flows and notifications
+5	Add scheduled processing, reports and dashboards
+6	Complete Apex tests, review edge cases and document the project
+8. Optional OmniStudio extension
+If you have an OmniStudio enabled org, add
+- OmniScript for a guided leave application
+- Data Mapper to retrieve employee details and save requests
+- Integration Procedure to combine balance, policy and holiday information
+- FlexCard to display leave balances
+9. Interview explanation
+You can describe the project like this after building it.
+“I built an Employee Leave Management application in Salesforce. Employees can apply for leave through an LWC dashboard, and managers can approve or reject requests. I used Apex for working day calculations and balance management, an approval process for approvals, and Flow for notifications. I also implemented scheduled processing for leave accrual. The main challenge was handling overlapping requests and ensuring balances were updated only once.”
+
+Start with the objects, leave calculation and approval workflow. Once those work, build the LWC dashboard and scheduled processing.
