@@ -1,0 +1,61 @@
+<template>
+    <lightning-card title="Account Information" icon-name="standard:account">
+        <template if:true={hasAccountData}>
+            <div class="slds-p-around_medium">
+                <!-- Account Name -->
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <label class="slds-form-element__label slds-text-title_caps">
+                        Account Name
+                    </label>
+                    <div class="slds-form-element__control">
+                        <div class="slds-text-body_regular field-value">
+                            {accountName}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Number -->
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <label class="slds-form-element__label slds-text-title_caps">
+                        Account Number
+                    </label>
+                    <div class="slds-form-element__control">
+                        <div class="slds-text-body_regular field-value">
+                            {accountNumber}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing Address -->
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label slds-text-title_caps">
+                        Billing Address
+                    </label>
+                    <div class="slds-form-element__control">
+                        <div class="slds-text-body_regular field-value address-field">
+                            <lightning-formatted-text value={billingAddress}></lightning-formatted-text>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={error}>
+            <div class="slds-p-around_medium">
+                <div class="slds-text-color_error">
+                    Error loading account information
+                </div>
+            </div>
+        </template>
+
+        <!-- Loading State (when no data and no error) -->
+        <template if:false={hasAccountData}>
+            <template if:false={error}>
+                <div class="slds-p-around_medium">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+        </template>
+    </lightning-card>
+</template>

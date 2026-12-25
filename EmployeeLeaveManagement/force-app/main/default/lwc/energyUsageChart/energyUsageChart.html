@@ -1,0 +1,123 @@
+<template>
+    <lightning-card title="Energy Usage Statements" icon-name="custom:custom63">
+        <!-- Debug Info (remove after testing) -->
+        <div slot="actions">
+            <lightning-badge label={debugInfo}></lightning-badge>
+        </div>
+        
+        <div class="slds-p-around_medium">
+            
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-text-align_center slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading energy data" size="medium"></lightning-spinner>
+                    <div class="slds-m-top_small slds-text-body_small">Loading energy statements...</div>
+                </div>
+            </template>
+
+            <!-- Data Table -->
+            <template if:false={error}>
+                <template if:false={isLoading}>
+                <template if:true={hasData}>
+                    
+                    <!-- Summary Statistics -->
+                    <div class="summary-container slds-m-bottom_medium">
+                        <div class="summary-item">
+                            <div class="summary-label">Total Statements</div>
+                            <div class="summary-value">{energyData.length}</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Usage</div>
+                            <div class="summary-value">{totalUsage} kWh</div>
+                        </div>
+                        <div class="summary-item status-paid">
+                            <div class="summary-label">Paid</div>
+                            <div class="summary-value">{paidCount}</div>
+                        </div>
+                        <div class="summary-item status-due">
+                            <div class="summary-label">Due</div>
+                            <div class="summary-value">{dueCount}</div>
+                        </div>
+                        <div class="summary-item status-overdue">
+                            <div class="summary-label">Overdue</div>
+                            <div class="summary-value">{overdueCount}</div>
+                        </div>
+                    </div>
+
+                    <!-- Data Table -->
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Statement Month">Statement Month</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Usage (kWh)">Usage (kWh)</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Status">Status</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={energyData} for:item="row">
+                                <tr key={row.id} class="slds-hint-parent">
+                                    <td data-label="Statement Month">
+                                        <div class="slds-truncate" title={row.monthFormatted}>
+                                            {row.monthFormatted}
+                                        </div>
+                                    </td>
+                                    <td data-label="Usage (kWh)">
+                                        <div class="slds-truncate" title={row.usage}>
+                                            {row.usage}
+                                        </div>
+                                    </td>
+                                    <td data-label="Status">
+                                        <span class={row.statusClass}>
+                                            {row.status}
+                                        </span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+
+                <!-- No Data Message -->
+                <template if:false={hasData}>
+                    <div class="slds-text-align_center slds-p-around_large">
+                        <lightning-icon 
+                            icon-name="utility:info" 
+                            alternative-text="Info" 
+                            size="medium"
+                            class="slds-m-bottom_small">
+                        </lightning-icon>
+                        <div class="slds-text-heading_small slds-m-bottom_x-small">
+                            No Energy Statement Data
+                        </div>
+                        <div class="slds-text-color_weak">
+                            No energy statement data available to display
+                        </div>
+                    </div>
+                </template>
+                </template>
+            </template>
+
+            <!-- Error State -->
+            <template if:true={error}>
+                <div class="slds-box slds-theme_error slds-m-around_medium">
+                    <div class="slds-text-color_error">
+                        <lightning-icon 
+                            icon-name="utility:error" 
+                            alternative-text="Error" 
+                            size="small"
+                            variant="error"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        <strong>Error:</strong> {error}
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,26 @@
+/* Account Info Card Styles */
+
+.field-value {
+    font-weight: 500;
+    color: #181818;
+    line-height: 1.5;
+}
+
+.address-field {
+    white-space: pre-line;
+    word-wrap: break-word;
+}
+
+.slds-form-element__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #706e6b;
+    margin-bottom: 0.25rem;
+}
+
+/* Ensure proper spacing on smaller screens */
+@media (max-width: 768px) {
+    .slds-p-around_medium {
+        padding: 1rem;
+    }
+}
